@@ -3,6 +3,8 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: "3.11"  # CI tests the 3.11 floor; overrides .python-version
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3

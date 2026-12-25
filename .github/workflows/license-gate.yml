@@ -3,6 +3,8 @@ on: [push, pull_request]
 jobs:
   licenses:
     runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: "3.11"
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
