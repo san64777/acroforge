@@ -24,10 +24,13 @@ harness additionally needs Node 22.13+.
 ```bash
 git clone https://github.com/<your-fork>/acroforge
 cd acroforge
-uv venv
-uv pip install -e ".[dev,harness]"
+uv sync --locked --extra dev --extra harness
 # (the harness's pdf.js renderer also needs: cd harness && npm install)
 ```
+
+This installs the exact versions in `uv.lock`, as CI does. If `uv.lock` is out of date
+with `pyproject.toml`, `--locked` stops with an error instead of updating it, so run
+`uv lock` after changing dependencies and commit the new `uv.lock`.
 
 ## Before you open a PR
 

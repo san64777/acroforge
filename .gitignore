@@ -20,3 +20,10 @@ realforms/
 
 # demo output artifacts
 examples/output/
+
+# OS junk (macOS / Windows / WSL)
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
