@@ -12,8 +12,8 @@ jobs:
         with:
           node-version: "22"
       - run: uv python install 3.11
-      - run: uv venv
-      - run: uv pip install -e ".[dev,harness,fallback]"
+      # Install the versions in uv.lock; --locked fails if the lock is out of date.
+      - run: uv sync --locked --extra dev --extra harness --extra fallback
       - run: npm install
         working-directory: harness
       - run: uv run ruff check src tests
